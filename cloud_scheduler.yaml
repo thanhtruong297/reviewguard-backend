@@ -1,0 +1,17 @@
+# Cloud Scheduler job — tạo qua Google Cloud Console hoặc gcloud CLI
+# gcloud scheduler jobs create http poll-reviews \
+#   --schedule="*/15 * * * *" \
+#   --uri="https://api.map5sao.vn/api/cron/poll" \
+#   --http-method=POST \
+#   --headers="X-CloudScheduler-Secret=<GIỐNG GIÁ TRỊ TRONG .env>" \
+#   --time-zone="Asia/Ho_Chi_Minh" \
+#   --location=asia-southeast1
+
+name: poll-reviews
+schedule: "*/15 * * * *"
+timezone: Asia/Ho_Chi_Minh
+httpTarget:
+  uri: https://api.map5sao.vn/api/cron/poll
+  httpMethod: POST
+  headers:
+    X-CloudScheduler-Secret: ĐIỀN_GIÁ_TRỊ_TỪ_ENV
